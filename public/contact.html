@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us | IT World International</title>
+<meta name="description" content="Get in touch with IT World International. Call, email or send us a message — we typically reply within one business day." />
+<link rel="canonical" href="https://itworldinternational.com/contact.html" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Home</a> / Contact</div>
+    <h1>Let's Build Something Together</h1>
+    <p>Tell us about your project — we usually reply within one business day.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="grid grid-2" style="gap:3rem;align-items:start">
+      <div class="reveal">
+        <h2>Send us a message</h2>
+        <p style="margin-bottom:1.5rem">Fill the form and our team will get back to you with a tailored proposal.</p>
+        <form id="contactForm" class="form-grid">
+          <div class="form-row">
+            <div><label>Full Name</label><input name="name" required placeholder="Your name" /></div>
+            <div><label>Phone</label><input name="phone" required placeholder="+91 ..." /></div>
+          </div>
+          <div><label>Email</label><input type="email" name="email" required placeholder="you@company.com" /></div>
+          <div><label>Service of Interest</label>
+            <select name="service" required>
+              <option value="">Select a service…</option>
+              <option>CCTV Installation</option><option>Solar Energy</option><option>Software Development</option>
+              <option>Web Design</option><option>Cloud Computing</option><option>Digital Marketing</option><option>Other</option>
+            </select>
+          </div>
+          <div><label>Message</label><textarea name="message" rows="5" required placeholder="Tell us about your project..."></textarea></div>
+          <button type="submit" class="btn btn-primary">Send Message →</button>
+          <div id="formStatus" style="color:var(--primary);font-weight:500"></div>
+        </form>
+      </div>
+      <div class="reveal">
+        <h2>Reach us directly</h2>
+        <p style="margin-bottom:1.5rem">Prefer a call or visit? Here's where to find us.</p>
+        <div class="contact-info">
+          <div class="item"><div class="icon-sm">📞</div><div><strong>Phone</strong><div><a href="tel:+919532398715">+91 95323 98715</a></div><div><a href="tel:+919506309320">+91 95063 09320</a></div></div></div>
+          <div class="item"><div class="icon-sm">✉</div><div><strong>Email</strong><div><a href="mailto:sales@itworldinternational.com">sales@itworldinternational.com</a></div><div><a href="mailto:support@itworldinternational.com">support@itworldinternational.com</a></div></div></div>
+          <div class="item"><div class="icon-sm">📍</div><div><strong>Office</strong><div>DB Super Market, Sultanpur</div><div>Uttar Pradesh 228001, India</div></div></div>
+          <div class="item"><div class="icon-sm">🕒</div><div><strong>Hours</strong><div>Mon–Sat: 9:00 AM – 7:00 PM</div><div>Sunday: Closed</div></div></div>
+        </div>
+        <div style="margin-top:1.5rem;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-soft)">
+          <iframe src="https://www.google.com/maps?q=Sultanpur,+Uttar+Pradesh,+India&output=embed" width="100%" height="280" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Office location"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="/assets/script.js"></script>
+</body>
+</html>
