@@ -20,6 +20,7 @@ const quickLinks = [
   { name: 'Careers', path: '/careers' },
   { name: 'Blog', path: '/blog' },
   { name: 'Contact', path: '/contact' },
+  { name: 'Smart Verse', path: '/smartverse' },
 ];
 
 const socialLinks = [

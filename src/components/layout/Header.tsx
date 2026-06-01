@@ -11,6 +11,7 @@ const navItems = [
   { name: 'Blog', path: '/blog' },
   { name: 'Careers', path: '/careers' },
   { name: 'Contact', path: '/contact' },
+  { name: 'Smart Verse', path: '/smartverse' },
 ];
 
 export const Header = () => {
