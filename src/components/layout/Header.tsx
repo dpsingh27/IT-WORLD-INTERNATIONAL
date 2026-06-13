@@ -11,7 +11,7 @@ const navItems = [
   { name: 'Blog', path: '/blog' },
   { name: 'Careers', path: '/careers' },
   { name: 'Contact', path: '/contact' },
-  { name: 'Smart Verse', path: '/smartverse' },
+  { name: 'Smart Verse', href: 'https://smartverse.netlify.app/' },
 ];
 
 export const Header = () => {
@@ -77,18 +77,30 @@ export const Header = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
-                    location.pathname === item.path
-                      ? 'text-primary bg-primary/10'
-                      : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
-                  }`}
-                >
-                  {item.name}
-                </Link>
+                {navItems.map((item) => (
+                item.href ? (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-lg font-medium text-foreground/70 hover:text-primary hover:bg-primary/5 transition-all duration-300"
+                  >
+                    {item.name}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
+                      location.pathname === item.path
+                        ? 'text-primary bg-primary/10'
+                        : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                )
               ))}
             </div>
 
@@ -118,17 +130,29 @@ export const Header = () => {
         >
           <div className="container py-4 space-y-2">
             {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={`block px-4 py-3 rounded-lg font-medium transition-all ${
-                  location.pathname === item.path
-                    ? 'text-primary bg-primary/10'
-                    : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
-                }`}
-              >
-                {item.name}
-              </Link>
+              item.href ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-4 py-3 rounded-lg font-medium text-foreground/70 hover:text-primary hover:bg-primary/5 transition-all"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className={`block px-4 py-3 rounded-lg font-medium transition-all ${
+                    location.pathname === item.path
+                      ? 'text-primary bg-primary/10'
+                      : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              )
             ))}
             <div className="pt-4 border-t border-border">
               <Button asChild className="w-full gradient-primary">
