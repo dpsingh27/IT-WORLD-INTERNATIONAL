@@ -12,6 +12,7 @@
 
   const PHONE = '919532398715';
   const WA_MSG = 'Hello! I am interested in your services. Please share more information.';
+  const MAIL_URL = 'https://mail.hostinger.com/';
 
   function currentPath() {
     const p = window.location.pathname;
@@ -28,6 +29,7 @@
           <div class="info">
             <a href="tel:+919532398715">📞 +91 95323 98715</a>
             <a href="mailto:sales@itworldinternational.com">✉ sales@itworldinternational.com</a>
+            <a href="${MAIL_URL}" target="_blank" rel="noopener">📧 Mail Login</a>
           </div>
           <div class="socials">
             <a href="https://facebook.com/itworldinternational" target="_blank" rel="noopener">Facebook</a>
@@ -44,6 +46,7 @@
           </a>
           <nav class="nav-links" id="navLinks">${links}</nav>
           <div class="nav-cta">
+            <a href="${MAIL_URL}" target="_blank" rel="noopener" class="btn btn-mail" title="Login to Mail">📧 Mail</a>
             <a href="/contact.html" class="btn btn-primary">Get Quote</a>
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
           </div>
@@ -94,6 +97,7 @@
                 <li>📞 <a href="tel:+919506309320">+91 95063 09320</a></li>
                 <li>✉ <a href="mailto:sales@itworldinternational.com">sales@itworldinternational.com</a></li>
                 <li>📍 DB Super Market, Sultanpur, UP 228001, India</li>
+                <li style="margin-top:1rem"><a href="${MAIL_URL}" target="_blank" rel="noopener" class="btn btn-mail" style="padding:.6rem 1rem;font-size:.85rem">📧 Mail Login</a></li>
               </ul>
             </div>
           </div>
