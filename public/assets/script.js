@@ -132,6 +132,41 @@
     if (h) h.innerHTML = header();
     if (f) f.innerHTML = footer();
     document.body.insertAdjacentHTML('beforeend', whatsapp());
+    document.body.insertAdjacentHTML('afterbegin', '<div id="loader"><div class="loader-ring"></div></div><div id="scrollProgress"></div><div id="cursorGlow"></div>');
+    document.body.insertAdjacentHTML('beforeend', '<button id="toTop" aria-label="Back to top">↑</button>');
+
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('hidden'), 300));
+    setTimeout(() => { const l = document.getElementById('loader'); if (l) l.classList.add('hidden'); }, 1800);
+
+    const prog = document.getElementById('scrollProgress');
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      const d = document.documentElement;
+      prog.style.width = ((d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100) + '%';
+      toTop.classList.toggle('visible', d.scrollTop > 500);
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const glow = document.getElementById('cursorGlow');
+    window.addEventListener('mousemove', (e) => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+
+    document.querySelectorAll('.btn-primary, .btn-mail').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(e.clientX - r.left - r.width/2)*.2}px, ${(e.clientY - r.top - r.height/2)*.2}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+
+    document.querySelectorAll('.card, .company-card').forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = `perspective(1000px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-6px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
 
     // Mobile menu
     const toggle = document.getElementById('menuToggle');
